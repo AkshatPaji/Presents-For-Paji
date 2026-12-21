@@ -6,14 +6,13 @@
 
     <link rel="stylesheet" href="style.css">
     <script type="module" src="script.js"></script>
-    
+
     <title>Presents For Paji</title>
 </head>
 <body>
     <div class="header">
         <h1 class="header-title">Presents For Paji</h1>
         <p class="header-subtitle">Send me virtual presents!</p>
-
     </div>
 
     <div class="timer-card">
@@ -23,13 +22,18 @@
     </div>
 
     <div class="tree-section">
-        <img src="assets/Tree.png" alt="Tree" class="tree-image">
+        <div class="tree-wrap">
+            <img src="assets/Tree.png" alt="Tree" class="tree-image">
+            <div id="placedPresents"></div>
+        </div>
     </div>
 
     <div class="message-sidebar">
         <div class="message-input">
+            <h3 class="message-input-title">Who are u cutie??</h3>
+            <input type="text" id="nameInput" class="name-input-field" placeholder="cutie's cute name..." maxlength="40">
             <h3 class="message-input-title">Write your lovely words!!</h3>
-            <textarea name="message" id="messageInput" placeholder="Awwwieee cute message here..." class="message-input-field" maxlength="256"></textarea>
+            <textarea name="message" id="messageInput" placeholder="cute message for cutie paji..." class="message-input-field" maxlength="256"></textarea>
         </div>
 
         <div class="icon-selection">
@@ -47,8 +51,6 @@
             <h3 class="place-present-title">Place your present!!</h3>
             <input type="button" value="Place Present" class="place-present-button" id="placePresentButton">
         </div>
-
     </div>
-
 </body>
 </html>

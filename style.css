@@ -10,8 +10,8 @@ body {
 .header {
   background: repeating-linear-gradient(
     -45deg,
-    #12306f  0 14px,
-    #173a85  14px 28px
+    #12306f 0 14px,
+    #173a85 14px 28px
   );
   padding: 10px 30px;
   margin: 1%;
@@ -36,7 +36,6 @@ body {
 
 .timer-card {
   width: 17%;
-
   display: inline-block;
   padding: 14px 22px;
   background: repeating-linear-gradient(
@@ -57,10 +56,9 @@ body {
   position: absolute;
   bottom: 100%;
   left: 50%;
-  transform: translateX(-50%) translateY(10px);
+  transform: translateX(-50%) translateY(10px) rotate(-5deg);
   width: 60%;
   height: auto;
-  transform: translateX(-50%) translateY(10px) rotate(-5deg);
   pointer-events: none;
 }
 
@@ -86,9 +84,24 @@ body {
   text-align: center;
 }
 
-.tree-image {
+.tree-wrap {
+  position: relative;
   width: 35%;
+  margin: 0 auto;
+  cursor: default;
+}
+
+.tree-image {
+  width: 100%;
   height: auto;
+  display: block;
+  pointer-events: none;
+}
+
+#placedPresents {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
 .message-sidebar {
@@ -112,6 +125,7 @@ body {
   font-size: 1em;
   text-align: center;
   color: rgb(247, 247, 247);
+  margin-bottom: 10px;
 }
 
 .message-input-field {
@@ -152,12 +166,12 @@ body {
 }
 
 .present-icon:hover {
-    transform: scale(1.1);
+  transform: scale(1.1);
 }
 
 .present-icon.selected {
-    transform: scale(1.15);
-    filter: drop-shadow(0 0 8px gold);
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 8px gold);
 }
 
 .icon-selection-grid {
@@ -199,3 +213,38 @@ body {
   border: 3px solid white;
 }
 
+.placing-present .tree-wrap {
+  cursor: crosshair;
+}
+
+.placing-present .tree-image {
+  filter: brightness(1.08);
+}
+
+.placed-present {
+  position: absolute;
+  width: 12%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.name-input-field {
+  width: 100%;
+  resize: none;
+  field-sizing: content;
+  overflow-y: hidden;
+  margin-top: 5px;
+  padding: 10px;
+  box-sizing: border-box;
+  color: #173a2c;
+  background-color: #f7f1df;
+  border: 2px solid #d4c9c9;
+  border-radius: 5px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
