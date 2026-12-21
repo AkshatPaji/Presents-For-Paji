@@ -52,3 +52,21 @@ function tickTimer() {
 
 tickTimer();
 setInterval(tickTimer, 1000);
+
+
+
+
+const presentIcons = document.querySelectorAll(".present-icon");
+
+let selectedPresent = null;
+
+presentIcons.forEach((icon) => {
+    icon.addEventListener("click", () => {
+        presentIcons.forEach((present) => {
+            present.classList.remove("selected");
+        });
+        icon.classList.add("selected");
+        selectedPresent = Number(icon.dataset.presentId);
+        console.log("Selected present:", selectedPresent);
+    });
+});
