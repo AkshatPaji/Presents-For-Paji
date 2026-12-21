@@ -97,7 +97,6 @@ body {
   right: 1.5%;
   box-sizing: border-box;
   width: 25%;
-  height: 94%;
   padding: 20px;
   background: repeating-linear-gradient(
     -45deg,
@@ -110,7 +109,50 @@ body {
 
 .message-input-title {
   margin: 0;
-  font-size: 1.3em;
+  font-size: 1em;
   text-align: center;
   color: rgb(247, 247, 247);
+}
+
+.message-input-field {
+  width: 100%;
+  resize: none;
+  field-sizing: content;
+  overflow-y: hidden;
+  margin-top: 10px;
+  padding: 10px;
+  box-sizing: border-box;
+  border-radius: 5px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-size: 1rem;
+}
+
+.icon-selection {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.icon-selection-title {
+  width: 100%;
+  text-align: center;
+  color: rgb(247, 247, 247);
+  margin-bottom: 5px;
+}
+
+.present-icon {
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+}
+
+.icon-selection-grid {
+  margin: 10px;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  justify-content: center;
 }
