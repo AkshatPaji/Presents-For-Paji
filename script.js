@@ -225,7 +225,7 @@ onValue(placementsRef, (snapshot) => {
     Object.values(gifts).forEach((gift) => {
         const present = document.createElement("img");
 
-        present.src = `Assets/Gift ${gift.picture}.png`;
+        present.src = `assets/Gift ${gift.picture}.png`;
         present.classList.add("placed-present");
 
         present.style.left = `${gift.x}%`;
