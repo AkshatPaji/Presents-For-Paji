@@ -25,6 +25,36 @@ body {
   left: 20px;
 }
 
+.header {
+  background: repeating-linear-gradient(
+    -45deg,
+    #12306f  0 14px,
+    #173a85  14px 28px
+  );
+  padding: 10px 30px;
+
+  position: absolute;
+  margin-top: 5%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+  border-radius: 5px;
+  border: rgb(247, 247, 247) solid 3px;
+}
+
+.header-title {
+  margin: 0;
+  font-size: 1.8em;
+  padding: 2px;
+}
+
+.header-subtitle {
+  margin: 0;
+  font-size: 1em;
+  padding: 5px;
+}
+
 .counter-snowman {
   position: absolute;
   bottom: 100%;
@@ -32,7 +62,7 @@ body {
   transform: translateX(-50%) translateY(10px);
   width: 60%;
   height: auto;
-  rotate: -5deg;
+  transform: translateX(-50%) translateY(10px) rotate(-5deg);
   pointer-events: none;
 }
 
