@@ -1,22 +1,52 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+  getDatabase,
+  ref,
+  push,
+  onValue
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAtYuFXgatTxvTzKEvohEGwOOvG4_qwQbs",
+  authDomain: "presents-for-paji.firebaseapp.com",
+  databaseURL: "https://presents-for-paji-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "presents-for-paji",
+  storageBucket: "presents-for-paji.firebasestorage.app",
+  messagingSenderId: "876249276480",
+  appId: "1:876249276480:web:32ca41e9a5ba7186a6bfa5",
+  measurementId: "G-FYTCVM355G"
+};
+
+
+
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+
+const giftsRef = ref(database, "gifts");
+
 const timerClock = document.getElementById("streamTimer");
-const streamMs = Date.parse("2026-12-25T14:30:00Z"); // Might chnage the time acc to when i m free that day but yay
+
+const streamTime = new Date("2026-12-25T20:00:00+05:30").getTime();
 
 function tickTimer() {
-  const diff = streamMs - Date.now();
-  if (diff <= 0) {
-    timerClock.textContent = "Paji is live!";
-    return;
-  }
+    const now = Date.now();
+    const difference = streamTime - now;
 
-  const totalSec = Math.floor(diff / 1000);
-  const days = Math.floor(totalSec / 86400);
-  const hours = Math.floor((totalSec % 86400) / 3600);
-  const mins = Math.floor((totalSec % 3600) / 60);
-  const secs = totalSec % 60;
+    if (difference <= 0) {
+        timerClock.textContent = "Paji is live!";
+        return;
+    }
 
-  timerClock.textContent = `${days}d ${hours}h ${mins}m ${secs}s`; // abit ai help i took
+    const totalSeconds = Math.floor(difference / 1000);
+
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    timerClock.textContent =
+        `${days}d ${hours}h ${minutes}m ${seconds}s`;
 }
-
 tickTimer();
 setInterval(tickTimer, 1000);
-
