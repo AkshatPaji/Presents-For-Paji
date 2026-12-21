@@ -1,4 +1,4 @@
-# Presents For Paji 🎄
+# Presents For Paji 
 
 well well well. Someone said this challenge is gonna be "simple and calm" (Aly) :)). it wasnt well one of the most difficult but yet managable. i was planning to make it anyways 
 
