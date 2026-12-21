@@ -152,8 +152,12 @@ body {
 }
 
 .present-icon:hover {
-  transform: scale(1.1);
-  transition: transform 0.2s ease-in-out;
+    transform: scale(1.1);
+}
+
+.present-icon.selected {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 8px gold);
 }
 
 .icon-selection-grid {

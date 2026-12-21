@@ -1,33 +1,28 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-
 import {
-  getDatabase,
-  ref,
-  push,
-  onValue
+    getDatabase,
+    ref,
+    push,
+    onValue
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
-
 const firebaseConfig = {
-  apiKey: "AIzaSyAtYuFXgatTxvTzKEvohEGwOOvG4_qwQbs",
-  authDomain: "presents-for-paji.firebaseapp.com",
-  databaseURL: "https://presents-for-paji-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "presents-for-paji",
-  storageBucket: "presents-for-paji.firebasestorage.app",
-  messagingSenderId: "876249276480",
-  appId: "1:876249276480:web:32ca41e9a5ba7186a6bfa5",
-  measurementId: "G-FYTCVM355G"
+    apiKey: "AIzaSyAtYuFXgatTxvTzKEvohEGwOOvG4_qwQbs",
+    authDomain: "presents-for-paji.firebaseapp.com",
+    databaseURL: "https://presents-for-paji-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "presents-for-paji",
+    storageBucket: "presents-for-paji.firebasestorage.app",
+    messagingSenderId: "876249276480",
+    appId: "1:876249276480:web:32ca41e9a5ba7186a6bfa5",
+    measurementId: "G-FYTCVM355G"
 };
 
-
-
 const app = initializeApp(firebaseConfig);
-const database = getDatabase(app);
-
-const giftsRef = ref(database, "gifts");
+const database = getDatabase(app);;
 
 const timerClock = document.getElementById("streamTimer");
-
 const streamTime = new Date("2026-12-25T20:00:00+05:30").getTime();
+
+let streamEnded = false;
 
 function tickTimer() {
     const now = Date.now();
@@ -35,6 +30,12 @@ function tickTimer() {
 
     if (difference <= 0) {
         timerClock.textContent = "Paji is live!";
+
+        if (!streamEnded) {
+            streamEnded = true;
+            window.dispatchEvent(new Event("streamEnded"));
+        }
+
         return;
     }
 
@@ -48,5 +49,6 @@ function tickTimer() {
     timerClock.textContent =
         `${days}d ${hours}h ${minutes}m ${seconds}s`;
 }
+
 tickTimer();
 setInterval(tickTimer, 1000);
