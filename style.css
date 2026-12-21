@@ -248,3 +248,57 @@ body {
   font-size: 1rem;
   margin-bottom: 10px;
 }
+
+.meeting-card {
+  position: fixed;
+  top: 23%;
+  left: 1.5%;
+  box-sizing: border-box;
+  width: 25%;
+  padding: 20px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #569b08 0 14px,
+    #5bb006 14px 28px
+  );
+  border: 3px solid #a9c795;
+  border-radius: 10px;
+  color: #173a2c;
+  box-shadow: 0 6px 18px rgba(23, 58, 44, 0.2);
+}
+
+.meeting-card-title {
+  margin: 0;
+  font-size: 1.2em;
+  text-align: center;
+  color: rgb(247, 247, 247);
+  margin-bottom: 10px;
+}
+
+.meeting-card-text {
+  margin: 0;
+  font-size: 1em;
+  text-align: center;
+  color: rgb(247, 247, 247);
+  margin-bottom: 10px;
+}
+
+.meeting-card-button {
+  display: block;
+  width: 90%;
+  padding: 12px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #b10e16 0 14px,
+    #c11019 14px 28px
+  );
+  color: white;
+  border: 2px solid #f1d7a2;
+  border-radius: 7px;
+  font-size: 1rem;
+  font-weight: bold;
+  letter-spacing: 0.02em;
+  box-shadow: none;
+  text-align: center;
+  text-decoration: none;
+}
