@@ -30,17 +30,28 @@
 
     <div class="message-sidebar">
         <div class="id-section">
-            <h3 class="id-input-title">Enter your token <3</h3>
-            <input type="text" id="id-input" class="id-input" placeholder="Enter your token">
+            <h3 class="id-input-title">Enter your token &lt;3</h3>
+            <input type="text" id="id-input" class="id-input" placeholder="Enter your token (own_... or jdg_...)">
+            <button type="button" id="readMessageButton" class="place-present-button">Read Message</button>
+            <div id="readResult" class="result-box" style="display: none;"></div>
         </div>
+
+        <hr class="sidebar-divider">
 
         <div class="message-Section">
             <h3 class="message-input-title">Enter The cute name</h3>
             <input type="text" id="name-input" class="name-input" placeholder="Enter the name">
+
+            <h3 class="message-input-title">Slack Username (optional)</h3>
+            <input type="text" id="slack-input" class="name-input" placeholder="@username or email">
+
             <h3 class="message-input-title">Enter your cute message</h3>
-            <textarea name="message" id="message-input" class="message-input" placeholder="Enter your message"></textarea>
+            <textarea name="message" id="message-input" class="message-input" placeholder="Enter your message" maxlength="384"></textarea>
+
             <h3 class="message-input-title">Place Present</h3>
             <input type="button" value="Place Present" class="place-present-button" id="placePresentButton">
+
+            <div id="tokenResult" class="result-box" style="display: none;"></div>
         </div>
     </div>
 

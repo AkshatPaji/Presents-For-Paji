@@ -1,28 +1,16 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-
-import {
-    getDatabase,
-    ref,
-    push,
-    onValue,
-    update
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyAtYuFXgatTxvTzKEvohEGwOOvG4_qwQbs",
-    authDomain: "presents-for-paji.firebaseapp.com",
-    databaseURL: "https://presents-for-paji-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "presents-for-paji",
-    storageBucket: "presents-for-paji.firebasestorage.app",
-    messagingSenderId: "876249276480",
-    appId: "1:876249276480:web:32ca41e9a5ba7186a6bfa5",
-    measurementId: "G-FYTCVM355G"
+  apiKey: "AIzaSyBAFl8ayXy2CREYzJ4oyWmgGfg5jH6mvUA",
+  authDomain: "presents-for-paji-eecc9.firebaseapp.com",
+  projectId: "presents-for-paji-eecc9",
+  storageBucket: "presents-for-paji-eecc9.firebasestorage.app",
+  messagingSenderId: "708653512717",
+  appId: "1:708653512717:web:4e00ffef5602422eba7d44"
 };
 
-const app = initializeApp(firebaseConfig);
-const database = getDatabase(app);
-
-const placementsRef = ref(database, "placements");
+export const db = getFirestore(initializeApp(firebaseConfig));
 
 const timerClock = document.getElementById("streamTimer");
 const streamTime = new Date("2026-12-25T20:00:00+05:30").getTime();
@@ -51,10 +39,12 @@ function tickTimer() {
     const minutes = Math.floor((totalSeconds % 3600) / 60);
     const seconds = totalSeconds % 60;
 
-    timerClock.textContent =
-        `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    timerClock.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
 }
 
 tickTimer();
-setInterval(tickTimer, 1000);
+const timerInterval = setInterval(() => {
+    tickTimer();
+    if (streamEnded) clearInterval(timerInterval);
+}, 1000);
 
